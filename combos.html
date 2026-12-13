@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#101327">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="./skybreak.webmanifest">
+  <link rel="icon" href="./assets/sky-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/sky-180.png">
+  <link rel="preload" as="font" href="./assets/sky.ttf" type="font/ttf" crossorigin>
+  <title>Skybreak</title>
+  <script type="module" crossorigin src="./assets/index-B7gX6jpf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-G9lqk7qY.css">
+</head>
+<body>
+<main id="game" data-scene="loading">
+  <div class="stage">
+    <div class="speed"></div>
+    <canvas id="scene" aria-label="Skybreak 3D arena"></canvas>
+  </div>
+
+  <section id="loading" class="screen" aria-live="polite">
+    <h1 class="logo">Sky<span>break</span></h1>
+    <div class="progress"><i></i></div>
+    <div class="loader-text">Loading fighters</div>
+    <button class="primary" id="retry" hidden>Try again</button>
+  </section>
+
+  <section id="title" class="screen paper" aria-label="Title menu" hidden>
+    <h1 class="logo">Sky<span>break</span></h1>
+    <nav id="modes" class="menu" aria-label="Game modes">
+      <button data-mode="arcade">Arcade</button>
+      <button data-mode="versus">Versus</button>
+      <button data-mode="training">Training</button>
+      <button data-mode="controls">Controls</button>
+    </nav>
+    <footer class="description">
+      <p id="mode-summary"></p>
+      <div class="input-help"><kbd>↑</kbd> <kbd>↓</kbd> Move <kbd>Enter</kbd> Select</div>
+    </footer>
+  </section>
+
+  <section id="select" class="screen paper" aria-label="Fighter select" hidden>
+    <div id="turn" role="slider" tabindex="0" aria-label="Rotate fighter" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"><span>↔ &nbsp; Drag to rotate</span></div>
+    <div class="select-body">
+      <header>
+        <button class="back" data-back>Back</button>
+        <button id="format" aria-pressed="false" title="Switch between Quick duel and Best of 3 (T)" hidden>Quick duel</button>
+        <strong id="mode-name"></strong>
+      </header>
+      <div class="selection-tabs">
+        <h2>Choose</h2>
+        <button data-side="0" aria-label="Your fighter">Fighter</button>
+        <button id="rival-tab" data-side="1">Rival</button>
+        <div id="lineup"></div>
+      </div>
+      <div id="roster" aria-label="Fighters"></div>
+      <div class="poses">
+        <button id="zoom-preview" title="Close-up (1)">Close-up</button>
+        <button id="move-preview" title="Signature pose (2)"></button>
+        <button id="power-preview" title="Power up (4)"></button>
+      </div>
+      <div class="options">
+        <div id="difficulty" role="group">
+          <button data-diff="easy">Easy</button>
+          <button data-diff="normal">Normal</button>
+          <button data-diff="hard">Hard</button>
+          <button data-diff="clash" hidden>Clash</button>
+          <button data-diff="guard" hidden>Guard</button>
+        </div>
+        <button id="start" class="primary">Fight</button>
+      </div>
+    </div>
+    <div class="bio">
+      <div class="ribbon" id="style"></div>
+      <h2 id="name"></h2>
+      <p id="trait"></p>
+    </div>
+  </section>
+
+  <section id="fight" class="screen" aria-label="Duel" hidden>
+    <div id="destination" aria-hidden="true" hidden></div>
+    <div id="hud">
+      <div id="hud-left" class="bars"></div>
+      <button id="pause" aria-label="Pause"><i></i></button>
+      <div id="hud-right" class="bars cpu"></div>
+    </div>
+    <div id="fight-label"></div>
+    <div id="banner" aria-live="polite"></div>
+    <div id="combo"></div>
+    <div id="techniques"><span></span><span></span></div>
+    <div id="clash" hidden>
+      <h2>Beam clash</h2>
+      <div><b></b></div>
+    </div>
+    <div id="fight-bottom">
+      <div id="feedback"></div>
+      <div id="lesson" hidden><small></small><strong aria-live="polite"></strong></div>
+      <div id="keys" role="group" aria-label="Fight controls"></div>
+    </div>
+    <div id="touch" aria-label="Touch controls">
+      <div id="move" aria-label="Move stick"><i></i></div>
+      <div class="flight">
+        <button data-hold="ascend" aria-label="Fly up">↑</button>
+        <button data-hold="descend" aria-label="Fly down">↓</button>
+      </div>
+      <div class="pad">
+        <button data-hold="melee" class="strike">Strike</button>
+        <button data-hold="blast" class="bolt">Bolt</button>
+        <button data-hold="special" class="beam">Beam</button>
+        <button data-hold="guard" class="block">Guard</button>
+        <button data-hold="dash" class="dash">Dash</button>
+        <button data-hold="charge" class="charge">Charge</button>
+      </div>
+      <button data-hold="awaken" class="power-btn">Awaken</button>
+    </div>
+  </section>
+
+  <section id="result" class="screen paper" aria-label="Result" hidden>
+    <div class="result-body">
+      <div class="ribbon" id="outcome-mode"></div>
+      <h2 id="outcome"></h2>
+      <p id="outcome-stats"></p>
+      <div id="route" hidden></div>
+      <nav class="menu" id="postfight">
+        <button id="again"></button>
+        <button id="reselect">Fighter select</button>
+        <button data-home>Title menu</button>
+      </nav>
+    </div>
+  </section>
+
+  <div id="modal" hidden>
+    <section id="paused" role="dialog" aria-label="Pause menu" hidden>
+      <h2>Paused</h2>
+      <nav class="menu" id="midfight">
+        <button id="resume">Resume</button>
+        <button id="how">Controls</button>
+        <button id="restart">Restart fight</button>
+        <button id="change">Fighter select</button>
+        <button data-home>Title menu</button>
+      </nav>
+    </section>
+    <section id="controls" role="dialog" aria-label="Controls" hidden>
+      <header><h2>Controls</h2><button class="back" data-back>Back</button></header>
+      <div id="desktop-layout" hidden></div>
+      <div id="move-list"></div>
+      <p>Time a guard just before impact to deflect. When beams clash, tap Strike repeatedly. Choose Clash in Training to practice.</p>
+    </section>
+  </div>
+  <button id="sound" aria-label="Mute audio" title="Mute audio"><i></i><i></i><i></i><i></i></button>
+</main>
+</body></html>

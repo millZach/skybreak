@@ -1,0 +1,15 @@
+{
+  "name": "Skybreak",
+  "short_name": "Skybreak",
+  "description": "A 3D arena fighter with six original rivals.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#111327",
+  "theme_color": "#111327",
+  "icons": [
+    { "src": "./assets/sky-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "./assets/sky-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

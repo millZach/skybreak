@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Skybreak · Gameplay trailer</title>
+  <meta name="theme-color" content="#0b0d1e">
+  <meta name="description" content="Watch all six Skybreak fighters in a 20-second gameplay trailer, then step into the arena in your browser.">
+  <meta property="og:title" content="Skybreak · Gameplay trailer">
+  <meta property="og:image" content="https://millzach.github.io/skybreak/preview/poster.jpg">
+  <meta property="og:video" content="https://millzach.github.io/skybreak/preview/trailer.mp4">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="1920">
+  <meta property="og:video:height" content="1080">
+  <link rel="icon" href="../assets/sky-192.png">
+  <link rel="preload" href="../assets/sky.ttf" as="font" type="font/ttf" crossorigin>
+  <style>
+    @font-face {font-family:Sky;src:url('../assets/sky.ttf') format('truetype');font-display:swap}
+    * {box-sizing:border-box}
+    :root {--ink:#101327;--gold:#ffdf22;--red:#ee341f;--paper:#fff0d7;color-scheme:dark}
+    body {
+      margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;
+      background:radial-gradient(ellipse at 54% 48%,#292d50,#0b0d1e 77%);color:var(--paper);
+      padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));
+    }
+    main {width:min(93vw,139svh,1540px);max-width:100%;min-width:0}
+    header {display:flex;align-items:center;justify-content:space-between;margin:0 1% clamp(18px,3.8svh,46px)}
+    h1 {
+      position:relative;margin:0;font:clamp(34px,min(6vw,8svh),92px)/1 Sky,Impact,sans-serif;
+      letter-spacing:-.042em;transform:rotate(-6deg) skew(-16deg);
+      -webkit-text-stroke:.099em var(--ink);paint-order:stroke fill;text-shadow:.015em .05em var(--ink)
+    }
+    h1 span {color:var(--gold)}
+    h1:after {content:"";position:absolute;left:-5%;bottom:-16%;width:110%;height:15%;background:var(--red);clip-path:polygon(0 60%,100% 0,87% 100%)}
+    .play,.watch {
+      display:inline-flex;align-items:center;gap:.46em;cursor:pointer;border:none;
+      color:var(--ink);background:var(--gold);margin:0;transform:skew(-9deg);
+      font:clamp(18px,min(3vw,3.8svh),43px)/1 Sky,Impact,sans-serif;
+      padding:.4em .75em;box-shadow:.13em .14em var(--red);text-decoration:none;
+    }
+    .play svg {width:.68em;height:.68em}
+    .play:hover,.watch:hover {background:var(--paper)}
+    :focus-visible {outline:3px solid white;outline-offset:7px}
+    .screen {aspect-ratio:16/9;position:relative;background:#060916;box-shadow:0 14px 46px #02030b70}
+    video {width:100%;height:100%;display:block;object-fit:contain}
+    .cover {position:absolute;inset:0;cursor:pointer;background:linear-gradient(0deg,#05071ecc,transparent 37%)}
+    .watch {position:absolute;bottom:6.7%;left:4.2%;background:var(--paper);box-shadow:.14em .14em var(--ink)}
+    .watch:hover {background:var(--gold)}
+    .watch:before {content:"";border-left:.57em solid;border-block:.34em solid transparent;transform:skew(9deg)}
+    .time {position:absolute;bottom:7.5%;right:4%;font:700 clamp(12px,1.28vw,24px) system-ui;font-variant-numeric:tabular-nums;color:white}
+    [hidden]{display:none}
+    @media (max-aspect-ratio:3/4) {
+      header {margin:0 1% 25px}
+      main {width:100%}
+      h1 {font-size:9.5vw}
+      .play {font-size:clamp(14px,4.3vw,22px);white-space:nowrap}
+      .watch {font-size:clamp(16px,4.2vw,24px)}
+    }
+    @media (max-height:450px) and (orientation:landscape) {
+      main {width:min(136svh,90vw)}
+      header {margin-bottom:13px}
+      h1 {font-size:8svh}
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Sky<span>break</span></h1>
+      <a href="../" class="play">Play game
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" aria-hidden="true"><path d="M1 12h20M12 3l9 9-9 9"/></svg>
+      </a>
+    </header>
+    <div class="screen">
+      <video controls playsinline preload="none" poster="poster.jpg" src="trailer.mp4" aria-label="Skybreak gameplay trailer" aria-describedby="description">
+        <a href="trailer.mp4">Watch the trailer</a>
+      </video>
+      <div class="cover" hidden>
+        <button class="watch" type="button">Watch trailer</button>
+        <span class="time">0:20</span>
+      </div>
+    </div>
+    <p id="description" hidden>Six fighters trade aerial combos, volleys and counters. Bront and Kira finish with a beam clash. Instrumental music and combat effects accompany the action.</p>
+  </main>
+  <script>
+    const video=document.querySelector('video')
+    const cover=document.querySelector('.cover')
+    const watch=document.querySelector('.watch')
+    function showCover(){
+      video.controls=false
+      cover.hidden=false
+      if(video.ended)watch.textContent='Replay trailer'
+    }
+    function showControls(){
+      video.controls=true
+      cover.hidden=true
+    }
+    showCover()
+    cover.addEventListener('click',async()=>{
+      showControls()
+      video.focus({preventScroll:true})
+      try {await video.play()} catch {if(video.error)location.href=video.src}
+    })
+    video.addEventListener('play',showControls)
+    video.addEventListener('ended',showCover)
+  </script>
+</body>
+</html>
